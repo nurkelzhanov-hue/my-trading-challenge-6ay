@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <title>6 Oylik Trading Plan & Tracker</title>
+  <title>6 Aylik Trading Plan & Tracker</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
@@ -43,8 +43,8 @@
 <body>
 
 <div class="container">
-  <h1>📈 6 OY DAWAMINDA: Trading Plan & Level Tracker</h1>
-  <div class="subtitle">Boshlang'ich balans: $100 | Har bir darajada xavf (Risk): 5% | Maqsadlar Excel formulasiga asosan dinamik hisoblanadi</div>
+  <h1>📈 6 AY DAWAMINDA: Trading Plan & Level Tracker</h1>
+  <div class="subtitle">Dáslepki balans: $100 | Hár bir dárejede qáwip-qater (Risk): 5% | Maqsadlar Excel formulasiga asosan dinamik hisoblanadi</div>
   
   <div class="chart-container">
     <canvas id="planChart"></canvas>
@@ -53,16 +53,16 @@
   <table id="planTable">
     <thead>
       <tr>
-        <th>Level</th>
-        <th>Boshlang'ich Balans ($)</th>
+        <th>Dáreje</th>
+        <th>Dáslepki Balans ($)</th>
         <th>Risk (%)</th>
         <th>Risk ($)</th>
-        <th>Foyda Maqsadi ($)</th>
-        <th>Pips Target</th>
-        <th>Tavsiya Lot</th>
-        <th>Amaldagi Natija (%)</th>
-        <th>Yopilish Balansi ($)</th>
-        <th>Daraja Statusi</th>
+        <th>Payda Maqseti ($)</th>
+        <th>Pips Maqseti</th>
+        <th>Usınıs Lotı</th>
+        <th>Ámeldegi Nátiyje (%)</th>
+        <th>Jabiliw Balansi ($)</th>
+        <th>Dáreje Jaǵdayı</th>
       </tr>
     </thead>
     <tbody id="tableBody">
@@ -72,9 +72,9 @@
 </div>
 
 <script>
-  const totalLevels = 40; // Rejadagi jami darajalar soni
+  const totalLevels = 40; // Jobadaǵı jámi dárejeler sanı
   let currentStatus = new Array(totalLevels).fill('pending'); // pending, success, loss
-  let userAdjustments = new Array(totalLevels).fill(0); // Qo'lda kiritilgan maxsus foizlar (agar standartdan farq qilsa)
+  let userAdjustments = new Array(totalLevels).fill(0); // Qol menen kiritilgen arnawlı procentler (eger standarttan parıq qılsa)
   let initialBalance = 100.00;
 
   let computedBalances = [];
@@ -144,9 +144,9 @@
       // Ranglar va status ko'rinishi
       let statusSelectHTML = `
         <select onchange="updateStatus(${i}, this.value)">
-          <option value="pending" ${currentStatus[i] === 'pending' ? 'selected' : ''}>Kutilmoqda ⏳</option>
-          <option value="success" ${currentStatus[i] === 'success' ? 'selected' : ''}>Bajarildi ✅</option>
-          <option value="loss" ${currentStatus[i] === 'loss' ? 'selected' : ''}>Zarar (Minus) ❌</option>
+          <option value="pending" ${currentStatus[i] === 'pending' ? 'selected' : ''}>Kútilmekte ⏳</option>
+          <option value="success" ${currentStatus[i] === 'success' ? 'selected' : ''}>Orınlandı ✅</option>
+          <option value="loss" ${currentStatus[i] === 'loss' ? 'selected' : ''}>Ziyan (Minus) ❌</option>
         </select>
       `;
 
@@ -234,7 +234,7 @@
     planChart.update();
   }
 
-  // Ilk hisob-kitobni ishga tushirish
+  // Dáslepki esap-kitobtı iske qosıw
   calculatePlan();
 </script>
 </body>
